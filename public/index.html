@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://rafikicheck.com/">
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,7 @@
     <nav class="main" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#tips">Warning signs</a>
-            <a class="btn btn-primary btn-sm" href="#help">Lost money?</a>
+            <a class="btn btn-primary btn-sm" href="#check">Check a link</a>
     </nav>
   </div>
 </header>
@@ -33,7 +33,7 @@
 <main id="main">
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero" id="check">
     <div class="wrap">
       <div>
         <span class="eyebrow">Free website and link checker</span>
@@ -44,7 +44,7 @@
           <input id="link" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a website or link" required>
           <button class="btn btn-primary" type="submit">Check now</button>
         </form>
-        <p class="note">Free, no sign-up, no ads. Our server visits the link for you, so you don't have to open it. <a href="#tips">Warning signs</a> · <a href="#help">Lost money?</a></p>
+        <p class="note">Free, no sign-up, no ads. Our server visits the link for you, so you don't have to open it. <a href="#tips">See the warning signs</a></p>
       </div>
 
       <div class="mock" id="result" aria-live="polite" aria-label="Rafiki Check result">
@@ -187,11 +187,11 @@
     </div>
   </section>
 
-  <!-- Lost money -->
+  <!-- If something went wrong -->
   <section id="help">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">Lost money or shared details?</span>
+        <span class="eyebrow">If something went wrong</span>
         <h2>Act fast. It's not your fault.</h2>
         <p>The sooner you contact your bank or payment provider, the better the chance they can stop or reverse the payment. These sites are built to fool careful people, and reporting one helps protect others.</p>
       </div>
@@ -265,6 +265,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=5" defer></script>
+<script src="/script.js?v=6" defer></script>
 </body>
 </html>

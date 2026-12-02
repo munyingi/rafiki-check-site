@@ -83,6 +83,10 @@
     check(v);
   });
 
+  document.querySelectorAll('a[href="#check"]').forEach(function (a) {
+    a.addEventListener("click", function () { setTimeout(function () { input.focus(); }, 350); });
+  });
+
   var pre = new URLSearchParams(location.search).get("url");
   if (pre) { input.value = pre; check(pre); }
 })();

@@ -17,7 +17,7 @@ docs/images/       screenshots
 
 ## Screenshots
 
-Add screenshots of the hero and the "Lost money?" section to `docs/images/`.
+Add screenshots of the hero and the "If something went wrong" section to `docs/images/`.
 
 Rafiki Check is independent and not affiliated with any bank or business with a similar name.
 
