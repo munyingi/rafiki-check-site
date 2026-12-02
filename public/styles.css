@@ -266,3 +266,24 @@ form.checker button[disabled] { opacity: 0.6; cursor: wait; }
 .lk-list a { color: var(--ink); }
 
 .logo-mark { width: 32px; height: 32px; border-radius: 8px; }
+
+/* Careers */
+.careers-wrap { max-width: 880px; }
+.careers-hero .wrap { display: block; }
+.careers-hero h1 { margin: 16px 0 20px; }
+.careers-facts { display: flex; gap: 32px; flex-wrap: wrap; margin: 28px 0 32px; }
+.careers-facts div { display: flex; flex-direction: column; }
+.careers-facts b { font-size: 28px; letter-spacing: -0.02em; }
+.careers-facts span { color: var(--muted); font-size: 15px; }
+.why { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.why li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; color: var(--muted); font-size: 16px; }
+.why li b { color: var(--ink); display: block; margin-bottom: 4px; }
+h3.team { margin: 36px 0 14px; color: var(--green); }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.role { padding: 20px 22px; }
+.role h4 { margin: 0 0 6px; font-size: 17px; }
+.role p { margin: 0; color: var(--muted); font-size: 15px; }
+.apply-steps { padding-left: 22px; margin: 0; }
+.apply-steps li { margin: 0 0 14px; color: var(--muted); }
+.apply-steps li b { color: var(--ink); }
+@media (max-width: 720px) { .why, .roles { grid-template-columns: 1fr; } }
