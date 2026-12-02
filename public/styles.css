@@ -201,7 +201,8 @@ footer.site .links { display: flex; gap: 20px; flex-wrap: wrap; }
   .hero .wrap, .waitlist .box { grid-template-columns: 1fr; }
   .steps, .answers, .help, .tips { grid-template-columns: 1fr; }
   .waitlist .box { padding: 36px 24px; }
-  nav.main a:not(.btn) { display: none; }
+  nav.main a:not(.btn):not(.nav-keep) { display: none; }
+  nav.main { gap: 14px; }
   section { padding: 72px 0; }
 }
 @media (max-width: 520px) {
@@ -287,3 +288,14 @@ h3.team { margin: 36px 0 14px; color: var(--green); }
 .apply-steps li { margin: 0 0 14px; color: var(--muted); }
 .apply-steps li b { color: var(--ink); }
 @media (max-width: 720px) { .why, .roles { grid-template-columns: 1fr; } }
+
+/* Compact header on small phones */
+.brand, nav.main a { white-space: nowrap; }
+@media (max-width: 520px) {
+  header.site .wrap { padding: 0 16px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand .logo-mark { width: 28px; height: 28px; }
+  nav.main { gap: 12px; }
+  nav.main a { font-size: 14px; }
+  nav.main .btn-sm { padding: 8px 12px; font-size: 13.5px; }
+}
