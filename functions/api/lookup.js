@@ -44,7 +44,7 @@ export async function onRequestGet({ request }) {
   if (!name) return json({ error: "Type a name using letters, numbers or hyphens, like rafikicheck." }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__lookup-cache?q=" + name);
+  const key = new Request("https://rafikicheck.com/__lookup-cache-v2?q=" + name);
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 

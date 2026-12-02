@@ -303,7 +303,7 @@ async function handle(request, raw) {
   if (n.error) return json({ error: n.error }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__check-cache?u=" + encodeURIComponent(scrubbed(n.url)));
+  const key = new Request("https://rafikicheck.com/__check-cache-v2?u=" + encodeURIComponent(scrubbed(n.url)));
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-cache": "hit" } });
 
