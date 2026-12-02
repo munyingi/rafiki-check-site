@@ -31,6 +31,7 @@
     bar.appendChild(document.createTextNode("🔗 "));
     bar.appendChild(el("strong", null, r.host));
     if (r.finalHost) bar.appendChild(el("span", "goes", "→ " + r.finalHost));
+    if (r.via) bar.appendChild(el("span", "goes", "(from a " + r.via + " link)"));
 
     var h = HEAD[r.verdict] || HEAD.maybe;
     var v = el("div", "verdict " + r.verdict);

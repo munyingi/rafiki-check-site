@@ -1,5 +1,5 @@
 import {
-  normaliseInput, scrubbed, isBlockedHost, registrableDomain, platformFor, brandLookalike,
+  normaliseInput, scrubbed, socialPage, isBlockedHost, registrableDomain, platformFor, brandLookalike,
   analysePage, decide, daysBetween, isIpHost,
 } from "../../lib/checks.js";
 
@@ -194,6 +194,9 @@ async function runCheck(input, top = new Map()) {
 
   const facts = [];
   const add = (status, text) => facts.push({ status, text });
+  if (n.via) add("info", `This was a ${n.via} link. ${n.via} hides the real address inside its own link, so we checked where it actually goes.`);
+  const social = socialPage(u);
+  if (social) add("warn", `This is a page, profile or post on ${social.name}. Anyone can create one in minutes, so ${social.name}'s own good reputation says nothing about who is behind this page. Check how old the page is, its followers and reviews, and never pay through a chat or a link from an ad alone.`);
   if (n.hadCredentials) add("bad", "The link hides a fake name before an @ sign. This is a common trick to make a link look like it goes somewhere else.");
 
   const tld = host.split(".").pop();
@@ -292,10 +295,10 @@ async function runCheck(input, top = new Map()) {
       if (a.externalFormTarget) add("warn", `A form on the page sends what you type to another site: ${a.externalFormTarget}.`);
       if (a.riskyPayments.length) add("warn", `The page mentions ${a.riskyPayments.join(", ")}. Payments like these are very hard to get back if something goes wrong.`);
       if (a.urgency) add("warn", "The page uses pressure words like 'account suspended' or 'act now'. Pressure like this is meant to stop you from checking.");
-      return finish(u, host, finalHost, facts, a.title, trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
+      return finish(u, host, finalHost, facts, a.title, !social && trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
     }
   }
-  return finish(u, host, finalHost, facts, null, trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
+  return finish(u, host, finalHost, facts, null, !social && trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
 }
 
 // Track record: a top-10,000 site, at least 2 years old with the same owner, not on a hosting platform.
@@ -332,7 +335,7 @@ async function handle(request, raw, env) {
   if (n.error) return json({ error: n.error }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__check-cache-v5?u=" + encodeURIComponent(scrubbed(n.url)));
+  const key = new Request("https://rafikicheck.com/__check-cache-v6?u=" + encodeURIComponent(scrubbed(n.url)));
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-cache": "hit" } });
 
@@ -340,6 +343,7 @@ async function handle(request, raw, env) {
   try { result = await timed(runCheck(raw, await loadTopSites(env, request)), 25000); }
   catch { return json({ error: "The check took too long. Please try again." }, 504); }
   if (result.error) return json(result, 400);
+  result.via = n.via || null;
 
   const body = JSON.stringify(result);
   await cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } }));
