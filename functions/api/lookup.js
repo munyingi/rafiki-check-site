@@ -6,7 +6,7 @@ import { brandLookalike, daysBetween } from "../../lib/checks.js";
 // Kept to 24 so one lookup stays within Cloudflare's free-plan request limit.
 const ENDINGS = [
   "com", "net", "org", "co", "io", "app", "info", "biz", "online", "shop", "store", "site",
-  "xyz", "top", "me", "eu", "co.uk", "de", "ca", "com.au", "in", "co.za", "com.br", "ng",
+  "xyz", "top", "me", "eu", "co.uk", "de", "ca", "com.au", "in", "co.za", "ng",
 ];
 
 export function cleanName(raw) {
@@ -36,14 +36,28 @@ async function probe(domain) {
   }
 }
 
+const diag = [];
+async function storeSearch(name, country) {
+  const res = await timed(fetch(`https://itunes.apple.com/search?entity=software&limit=6&country=${country}&term=${encodeURIComponent(name)}`, {
+    cf: { cacheTtl: 3600, cacheEverything: true },
+  }), 5000);
+  if (!res.ok) { diag.push("itunes " + country + " " + res.status); return []; }
+  const d = JSON.parse(await res.text());
+  return d.results || [];
+}
+
 async function apps(name) {
   try {
-    const res = await timed(fetch(`https://itunes.apple.com/search?entity=software&limit=6&term=${encodeURIComponent(name)}`, {
-      headers: { "user-agent": UA }, cf: { cacheTtl: 3600, cacheEverything: true },
-    }), 5000);
-    if (!res.ok) return [];
-    const d = await res.json();
-    return (d.results || []).map((r) => ({
+    // Apple's search is per country, so look in a few large stores and merge.
+    const lists = await Promise.allSettled(["us", "gb", "ng", "in"].map((c) => storeSearch(name, c)));
+    const seen = new Set(); const all = [];
+    for (const l of lists) {
+      if (l.status !== "fulfilled") { diag.push("itunes err " + String(l.reason)); continue; }
+      for (const r of l.value) if (!seen.has(r.trackId)) { seen.add(r.trackId); all.push(r); }
+    }
+    const n = name.toLowerCase();
+    all.sort((a, b) => (b.trackName.toLowerCase().includes(n) - a.trackName.toLowerCase().includes(n)) || (b.userRatingCount || 0) - (a.userRatingCount || 0));
+    return all.slice(0, 6).map((r) => ({
       name: r.trackName,
       developer: r.sellerName || r.artistName,
       since: r.releaseDate ? r.releaseDate.slice(0, 10) : null,
@@ -52,7 +66,7 @@ async function apps(name) {
       url: r.trackViewUrl,
       store: "App Store",
     }));
-  } catch { return []; }
+  } catch (e) { diag.push("apps " + String(e)); return []; }
 }
 
 export async function onRequestGet({ request }) {
@@ -83,14 +97,15 @@ export async function onRequestGet({ request }) {
     try {
       const r = await timed(rdap(d.domain), 5000);
       if (r && r.registered) { d.since = r.registered.toISOString().slice(0, 10); d.age = ageText(daysBetween(r.registered, now)); d.ageDays = daysBetween(r.registered, now); }
-    } catch { /* ignore */ }
+    } catch (e) { diag.push("rdap " + d.domain + " " + String(e && e.message || e)); }
   }));
 
   for (const d of domains) {
     d.flags = [];
     if (listedHosts.has(d.domain)) d.flags.push({ status: "bad", text: "On a public blocklist" });
     const b = brandLookalike(d.domain);
-    if (b) d.flags.push({ status: "bad", text: `Looks like ${b.name}` });
+    if (b && b.exact) d.flags.push({ status: "info", text: `Uses the ${b.name} name. Main site: ${b.domains[0]}` });
+    else if (b) d.flags.push({ status: "bad", text: `Looks like ${b.name}` });
     if (d.ageDays != null && d.ageDays < 180) d.flags.push({ status: "warn", text: d.ageDays < 30 ? "Registered under a month ago" : "Less than 6 months old" });
     if (d.registered === true && !d.site) d.flags.push({ status: "info", text: "No website at this address" });
     if (d.registered === "unknown") d.flags.push({ status: "info", text: "Couldn't confirm" });
@@ -105,6 +120,7 @@ export async function onRequestGet({ request }) {
     apps: appList,
     playSearch: `https://play.google.com/store/search?c=apps&q=${encodeURIComponent(name)}`,
     note: "A quick look only. Choose Check on any address for the full check.",
+    _diag: diag.slice(0, 10),
   });
   await cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } }));
   return new Response(body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });

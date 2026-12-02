@@ -75,9 +75,27 @@ async function blocklists(urlNoQuery, hosts) {
   return out;
 }
 
+let bootstrap = null;
+async function rdapServer(domain) {
+  if (!bootstrap) {
+    const r = await fetch("https://data.iana.org/rdap/dns.json", { cf: { cacheTtl: 86400, cacheEverything: true } });
+    const j = await r.json();
+    bootstrap = new Map();
+    for (const [tlds, urls] of j.services) for (const t of tlds) bootstrap.set(t.toLowerCase(), urls.find((u) => u.startsWith("https")) || urls[0]);
+  }
+  const parts = domain.split(".");
+  for (let i = 1; i < parts.length; i++) {
+    const s = bootstrap.get(parts.slice(i).join("."));
+    if (s) return s.endsWith("/") ? s : s + "/";
+  }
+  return null;
+}
+
 async function rdap(domain) {
-  const res = await fetch("https://rdap.org/domain/" + encodeURIComponent(domain), {
-    headers: { accept: "application/rdap+json", "user-agent": UA },
+  const server = await rdapServer(domain);
+  if (!server) throw new Error("no rdap server");
+  const res = await fetch(server + "domain/" + encodeURIComponent(domain), {
+    headers: { accept: "application/rdap+json, application/json", "user-agent": UA },
     cf: { cacheTtl: 21600, cacheEverything: true },
   });
   if (res.status === 404) return { notFound: true };
@@ -195,7 +213,8 @@ async function runCheck(input) {
 
   // Brand look-alikes
   const brand = brandLookalike(subject);
-  if (brand) add("bad", `The address looks like ${brand.name}, but it isn't their real website (${brand.domains[0]}).`);
+  if (brand && brand.exact) add("warn", `This uses the ${brand.name} name with a different ending. Brands often own these too, but their main website is ${brand.domains[0]}. Check you are on the address the company itself gives.`);
+  else if (brand) add("bad", `The address looks like ${brand.name}, but it isn't their real website (${brand.domains[0]}).`);
 
   // Platform hosting
   if (platform) add("warn", `This page is hosted on ${platform}, a free site-building or hosting service. Anyone can make a page there in minutes, so its age and reputation tell you nothing about who runs it.`);
