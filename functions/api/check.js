@@ -308,3 +308,5 @@ export async function onRequestPost({ request }) {
   try { raw = (await request.json()).url; } catch { return json({ error: "Please paste a link." }, 400); }
   return handle(request, raw);
 }
+
+export { timed, cachedText, rdap, ageText, limited, json, OPENPHISH, URLHAUS_HOSTS, UA };

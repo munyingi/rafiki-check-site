@@ -29,3 +29,9 @@ It checks public blocklists (OpenPhish, URLhaus), domain registration (RDAP), ce
 
 ![Checker result](docs/images/checker-result-desktop.png)
 
+### Name search
+
+Type just a name, like `rafikicheck`, and the site lists every matching address across 24 common endings (with age and warning flags) plus App Store apps with that name, and links to a Google Play search. API: `GET /api/lookup?q=name`. Shareable: `https://rafikicheck.com/?q=name`.
+
+![Name search](docs/images/name-lookup.png)
+

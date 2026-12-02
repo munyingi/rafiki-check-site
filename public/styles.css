@@ -246,3 +246,18 @@ form.checker button[disabled] { opacity: 0.6; cursor: wait; }
 .scope .can h3 { color: var(--green); }
 .scope .cant h3 { color: var(--red); }
 @media (max-width: 960px) { .scope { grid-template-columns: 1fr; } }
+
+/* Name lookup */
+.lk-head { margin: 14px 0 6px; font-size: 15px; font-weight: 600; }
+.lk-list { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+.lk-list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.lk-list li:first-child { border-top: 0; }
+.lk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lk-row .btn-sm { padding: 6px 14px; }
+.lk-age { color: var(--muted); font-size: 13.5px; }
+.lk-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.flag { font-size: 12.5px; border-radius: 999px; padding: 2px 10px; }
+.flag.f-bad { background: var(--red-soft); color: var(--red); }
+.flag.f-warn { background: var(--amber-soft); color: var(--amber); }
+.flag.f-info { background: var(--bg); color: var(--muted); }
+.lk-list a { color: var(--ink); }
