@@ -31,4 +31,4 @@ Domain `rafikicheck.com` → **Email → Email Routing** → create `hello@rafik
 ## Before you share the link
 
 - Check the footer email works.
-- Take screenshots of the hero, and the "Been scammed" section for the repo's `docs/images/` folder and your LinkedIn post.
+- Take screenshots of the hero, and the "Lost money?" section for the repo's `docs/images/` folder and your LinkedIn post.

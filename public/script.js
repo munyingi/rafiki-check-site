@@ -56,7 +56,7 @@
   function check(value) {
     var btn = form.querySelector("button");
     btn.disabled = true; btn.textContent = "Checking…";
-    show([el("div", "example-tag", "Checking"), el("p", "loading", "Checking scam lists, domain records, certificate history and the page itself. This usually takes about ten seconds.")]);
+    show([el("div", "example-tag", "Checking"), el("p", "loading", "Checking public blocklists, domain records, certificate history and the page itself. This usually takes about ten seconds.")]);
     if (window.matchMedia("(max-width: 960px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
 
     fetch("/api/check", {

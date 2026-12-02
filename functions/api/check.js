@@ -65,7 +65,7 @@ async function blocklists(urlNoQuery, hosts) {
     const lines = op.value.split("\n");
     const target = urlNoQuery.replace(/\/$/, "");
     out.openphish = lines.some((l) => l.trim().split("?")[0].replace(/\/$/, "") === target);
-    // A phishing URL on the same host is a strong sign too, unless the host is a shared platform.
+    // A reported URL on the same host is a strong sign too, unless the host is a shared platform.
     out.openphishHost = lines.some((l) => { try { return hosts.includes(new URL(l.trim()).hostname.toLowerCase()); } catch { return false; } });
   }
   if (uh.status === "fulfilled") {
@@ -185,12 +185,12 @@ async function runCheck(input) {
   // Blocklists
   if (bl.status === "fulfilled") {
     const b = bl.value;
-    if (b.openphish || (b.openphishHost && !platform)) add("bad", "Listed as a phishing site by OpenPhish, a public scam blocklist.");
-    else if (b.openphishHost && platform) add("warn", "Other phishing pages were reported on this same hosting platform address.");
+    if (b.openphish || (b.openphishHost && !platform)) add("bad", "Listed by OpenPhish, a public blocklist of fake login and payment pages.");
+    else if (b.openphishHost && platform) add("warn", "Other fake pages were reported on this same hosting address.");
     if (b.urlhaus) add("bad", "Listed by URLhaus for spreading malware.");
-    if (b.openphish === false && !b.urlhaus && !b.openphishHost) add("good", "Not on the public scam blocklists we check (OpenPhish, URLhaus). New scams often aren't listed yet.");
+    if (b.openphish === false && !b.urlhaus && !b.openphishHost) add("good", "Not on the public blocklists we check (OpenPhish, URLhaus). Brand-new fake sites often aren't listed yet.");
   } else {
-    add("info", "We couldn't reach the scam blocklists just now.");
+    add("info", "We couldn't reach the public blocklists just now.");
   }
 
   // Brand look-alikes
@@ -235,10 +235,10 @@ async function runCheck(input) {
     }
   }
 
-  if (RISKY_TLDS.has(tld) && !platform) add("warn", `The ending .${tld} is cheap and shows up often in scam reports. Many honest sites use it too, so treat this as a small sign only.`);
+  if (RISKY_TLDS.has(tld) && !platform) add("warn", `The ending .${tld} is cheap and shows up often in abuse reports. Many honest sites use it too, so treat this as a small sign only.`);
 
   // The page itself
-  if (page.error) add("warn", "The site didn't respond in time. Scam sites often go offline quickly, and some block checkers.");
+  if (page.error) add("warn", "The site didn't respond in time. Fake sites often go offline quickly, and some block checkers.");
   else if (page.blocked) add("bad", "The link redirects to a private or unusual address.");
   else if (page.tooManyRedirects) add("warn", "The link bounces through many redirects before landing anywhere.");
   else {
@@ -254,7 +254,7 @@ async function runCheck(input) {
       if (a.cardField && platform) add("bad", "The page asks for card details on a free hosting platform.");
       if (a.externalFormTarget) add("warn", `A form on the page sends what you type to another site: ${a.externalFormTarget}.`);
       if (a.riskyPayments.length) add("warn", `The page mentions ${a.riskyPayments.join(", ")}. Payments like these are very hard to get back if something goes wrong.`);
-      if (a.urgency) add("warn", "The page uses pressure words like 'account suspended' or 'act now'. Scammers rush you so you don't stop to check.");
+      if (a.urgency) add("warn", "The page uses pressure words like 'account suspended' or 'act now'. Pressure like this is meant to stop you from checking.");
       return finish(u, host, finalHost, facts, a.title);
     }
   }
