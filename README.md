@@ -1,3 +1,5 @@
+<img src="public/brand/rafiki-check-logo-512.png" width="96" alt="Rafiki Check logo">
+
 # Rafiki Check
 
 Free website and link checker, for anyone, anywhere. Paste a website or link and see the warning signs, explained in plain words. Answers are **No** or **Maybe** for now; **Yes** comes once track-record checks exist.
@@ -35,3 +37,6 @@ Type just a name, like `rafikicheck`, and the site lists every matching address 
 
 ![Name search](docs/images/name-lookup.png)
 
+## Brand files
+
+Logo (SVG and PNG) in `public/brand/`, LinkedIn logo and banner in `docs/brand/`, link preview image at `public/og-image.png`.

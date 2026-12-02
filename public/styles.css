@@ -261,3 +261,5 @@ form.checker button[disabled] { opacity: 0.6; cursor: wait; }
 .flag.f-warn { background: var(--amber-soft); color: var(--amber); }
 .flag.f-info { background: var(--bg); color: var(--muted); }
 .lk-list a { color: var(--ink); }
+
+.logo-mark { width: 32px; height: 32px; border-radius: 8px; }
