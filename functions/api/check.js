@@ -9,6 +9,21 @@ const URLHAUS_HOSTS = "https://urlhaus.abuse.ch/downloads/hostfile/";
 const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "ow.ly", "is.gd", "buff.ly", "cutt.ly", "rebrand.ly", "shorturl.at", "rb.gy", "t.ly", "s.id", "tiny.cc", "lnkd.in", "bit.do"];
 const RISKY_TLDS = new Set(["top", "xyz", "icu", "cyou", "buzz", "click", "link", "rest", "shop", "store", "online", "site", "live", "vip", "win", "loan", "work", "sbs", "cfd", "lol", "monster", "quest", "bond", "tk", "ml", "ga", "cf", "gq", "zip", "mov"]);
 
+// The world's 10,000 most-visited domains (Tranco list), refreshed monthly by a GitHub Action.
+let topSites = null, topLoadedAt = 0;
+async function loadTopSites(env, request) {
+  if (topSites && Date.now() - topLoadedAt < 6 * 3600 * 1000) return topSites;
+  try {
+    const res = await env.ASSETS.fetch(new URL("/data/top-sites.txt", request.url));
+    if (res.ok) {
+      const m = new Map();
+      (await res.text()).split("\n").forEach((d, i) => { d = d.trim().toLowerCase(); if (d && !m.has(d)) m.set(d, i + 1); });
+      if (m.size > 1000) { topSites = m; topLoadedAt = Date.now(); }
+    }
+  } catch { /* fall back to no list */ }
+  return topSites || new Map();
+}
+
 // Simple per-isolate limiter: enough to stop casual abuse.
 const hits = new Map();
 function limited(ip) {
@@ -165,7 +180,7 @@ function ageText(days) {
 
 const fmt = (d) => d.toISOString().slice(0, 10);
 
-async function runCheck(input) {
+async function runCheck(input, top = new Map()) {
   const n = normaliseInput(input);
   if (n.error) return { error: n.error };
   const u = n.url;
@@ -221,6 +236,7 @@ async function runCheck(input) {
 
   // Domain registration
   let reregistered = false;
+  let regDays = null, certDays = null;
   if (!platform) {
     if (rd.status === "fulfilled" && rd.value) {
       const r = rd.value;
@@ -228,6 +244,7 @@ async function runCheck(input) {
       else {
         if (r.registered) {
           const d = daysBetween(r.registered, now);
+          regDays = d;
           if (d < 30) add("bad", `The domain ${reg} was registered only ${ageText(d)} ago (${fmt(r.registered)}). Most fake shops are this new.`);
           else if (d < 180) add("warn", `The domain ${reg} is young: registered ${ageText(d)} ago (${fmt(r.registered)}).`);
           else add("good", `The domain ${reg} was registered ${ageText(d)} ago (${fmt(r.registered)}).`);
@@ -248,6 +265,7 @@ async function runCheck(input) {
       const c = ct.value;
       if (c.first) {
         const d = daysBetween(c.first, now);
+        certDays = d;
         if (d < 30) add("warn", `Its first security certificate was issued only ${ageText(d)} ago.`);
         else if (!reregistered) add("good", `Security certificates go back ${ageText(d)} (since ${fmt(c.first)}).`);
       } else if (c.count === 0) add("warn", "No security certificate history found for this domain.");
@@ -274,13 +292,24 @@ async function runCheck(input) {
       if (a.externalFormTarget) add("warn", `A form on the page sends what you type to another site: ${a.externalFormTarget}.`);
       if (a.riskyPayments.length) add("warn", `The page mentions ${a.riskyPayments.join(", ")}. Payments like these are very hard to get back if something goes wrong.`);
       if (a.urgency) add("warn", "The page uses pressure words like 'account suspended' or 'act now'. Pressure like this is meant to stop you from checking.");
-      return finish(u, host, finalHost, facts, a.title);
+      return finish(u, host, finalHost, facts, a.title, trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
     }
   }
-  return finish(u, host, finalHost, facts, null);
+  return finish(u, host, finalHost, facts, null, trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays));
 }
 
-function finish(u, host, finalHost, facts, title) {
+// Track record: a top-10,000 site, at least 2 years old with the same owner, not on a hosting platform.
+function trackRecord(facts, top, reg, platform, brand, reregistered, regDays, certDays) {
+  if (platform || (brand && !brand.exact) || reregistered) return false;
+  const rank = top.get(reg);
+  if (!rank) return false;
+  const age = regDays ?? certDays;
+  if (age == null || age < 730) return false;
+  facts.push({ status: "good", text: `One of the world's most-visited websites (about #${rank.toLocaleString("en")} on the Tranco top sites list), with ${Math.floor(age / 365)}+ years of history.` });
+  return true;
+}
+
+function finish(u, host, finalHost, facts, title, proven = false) {
   const order = { bad: 0, warn: 1, good: 2, info: 3 };
   facts.sort((a, b) => order[a.status] - order[b.status]);
   return {
@@ -288,14 +317,14 @@ function finish(u, host, finalHost, facts, title) {
     host,
     finalHost: finalHost && finalHost !== host ? finalHost : null,
     title,
-    verdict: decide(facts),
+    verdict: decide(facts, proven),
     facts,
     checkedAt: new Date().toISOString(),
-    note: "Early version: Rafiki Check only answers No or Maybe for now. A Yes needs track-record checks we are still building. This is an automated opinion, not a guarantee.",
+    note: "An automated opinion based on public information, not a guarantee. Always check the address yourself before you pay or log in.",
   };
 }
 
-async function handle(request, raw) {
+async function handle(request, raw, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (limited(ip)) return json({ error: "Too many checks in a minute. Please wait a moment and try again." }, 429);
 
@@ -303,12 +332,12 @@ async function handle(request, raw) {
   if (n.error) return json({ error: n.error }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__check-cache-v3?u=" + encodeURIComponent(scrubbed(n.url)));
+  const key = new Request("https://rafikicheck.com/__check-cache-v4?u=" + encodeURIComponent(scrubbed(n.url)));
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-cache": "hit" } });
 
   let result;
-  try { result = await timed(runCheck(raw), 25000); }
+  try { result = await timed(runCheck(raw, await loadTopSites(env, request)), 25000); }
   catch { return json({ error: "The check took too long. Please try again." }, 504); }
   if (result.error) return json(result, 400);
 
@@ -317,15 +346,15 @@ async function handle(request, raw) {
   return new Response(body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const url = new URL(request.url).searchParams.get("url");
-  return handle(request, url || "");
+  return handle(request, url || "", env);
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
   let raw = "";
   try { raw = (await request.json()).url; } catch { return json({ error: "Please paste a link." }, 400); }
-  return handle(request, raw);
+  return handle(request, raw, env);
 }
 
-export { timed, cachedText, rdap, ageText, limited, json, OPENPHISH, URLHAUS_HOSTS, UA };
+export { timed, cachedText, rdap, ageText, limited, json, loadTopSites, OPENPHISH, URLHAUS_HOSTS, UA };

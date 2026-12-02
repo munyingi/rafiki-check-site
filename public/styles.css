@@ -225,6 +225,9 @@ form.checker button[disabled] { opacity: 0.6; cursor: wait; }
 .hero .note a { color: var(--muted); }
 .mock .bar .goes { color: var(--muted); }
 .verdict.maybe { background: var(--amber-soft); }
+.verdict.yes { background: var(--green-soft); }
+.verdict.yes .label { color: var(--green); }
+.flag.f-good { background: var(--green-soft); color: var(--green); }
 .verdict.maybe .label { color: var(--amber); }
 .verdict .headline { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
 .reasons .ic { flex: 0 0 18px; font-weight: 800; text-align: center; }

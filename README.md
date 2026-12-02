@@ -2,7 +2,7 @@
 
 # Rafiki Check
 
-Free website and link checker, for anyone, anywhere. Paste a website or link and see the warning signs, explained in plain words. Answers are **No** or **Maybe** for now; **Yes** comes once track-record checks exist.
+Free website and link checker, for anyone, anywhere. Paste a website or link and see the warning signs, explained in plain words. Answers are **No**, **Maybe** or **Yes**.
 
 This repository holds the launch website: a landing page with the link checker, warning signs and what to do after losing money.
 
@@ -23,11 +23,11 @@ Add screenshots of the hero and the "If something went wrong" section to `docs/i
 
 Rafiki Check is independent and not affiliated with any bank or business with a similar name.
 
-## Link checker (early version)
+## Link checker
 
 Paste a link on the home page, or open `https://rafikicheck.com/?url=example.com`. The API is `GET /api/check?url=...` or `POST /api/check` with `{"url": "..."}`.
 
-It checks public blocklists (OpenPhish, URLhaus), domain registration (RDAP), certificate history (crt.sh), brand look-alikes, free hosting platforms and the page itself. For now it answers only No or Maybe. Logic lives in `lib/checks.js` and `functions/api/check.js`.
+It checks public blocklists (OpenPhish, URLhaus), domain registration (RDAP), certificate history (crt.sh), brand look-alikes, free hosting platforms and the page itself. It answers No, Maybe or Yes. Yes needs a track record: a top-10,000 site (Tranco list, refreshed monthly by `.github/workflows/top-sites.yml`), 2+ years old, same owner, no warning signs. Logic lives in `lib/checks.js` and `functions/api/check.js`.
 
 ![Checker result](docs/images/checker-result-desktop.png)
 

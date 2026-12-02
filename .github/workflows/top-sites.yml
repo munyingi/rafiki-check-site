@@ -1,0 +1,33 @@
+name: Update top sites list
+
+# Saves the world's 10,000 most-visited domains (Tranco research list) to
+# public/data/top-sites.txt. The checker uses it for the "Yes" rule.
+on:
+  schedule:
+    - cron: "17 3 1 * *"   # monthly, 1st of the month
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/top-sites.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Tranco list
+        run: |
+          curl -fsSL --retry 3 -o tranco.zip https://tranco-list.eu/top-1m.csv.zip
+          mkdir -p public/data
+          unzip -p tranco.zip top-1m.csv | head -n 10000 | cut -d, -f2 | tr -d '\r' > public/data/top-sites.txt
+          test "$(wc -l < public/data/top-sites.txt)" -ge 9000
+          head -3 public/data/top-sites.txt
+      - name: Commit if changed
+        run: |
+          git config user.name "Samwel Munyingi"
+          git config user.email "samwelmunyingi@gmail.com"
+          git add public/data/top-sites.txt
+          git diff --cached --quiet || (git commit -m "Update top sites list" && git push)

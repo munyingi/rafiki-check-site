@@ -10,7 +10,8 @@
   var ICON = { bad: "✕", warn: "!", good: "✓", info: "i" };
   var HEAD = {
     no: { label: "No", line: "Serious warning signs. Don't pay, log in or share codes here." },
-    maybe: { label: "Maybe", line: "No serious warning signs in our checks. That is not the same as safe. Check more before you pay." }
+    maybe: { label: "Maybe", line: "No serious warning signs in our checks. That is not the same as safe. Check more before you pay." },
+    yes: { label: "Yes", line: "A well-known site with a long track record and no warning signs. Still make sure the address is exactly right." }
   };
 
   function el(tag, cls, text) {

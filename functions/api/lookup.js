@@ -1,7 +1,7 @@
 // Name lookup: type a name without an ending (e.g. "rafikicheck") and see
 // which domains with that name exist and how old they are. App Store matches are
 // fetched by the visitor's browser, because Apple rate-limits shared server addresses.
-import { timed, cachedText, rdap, ageText, limited, json, OPENPHISH, URLHAUS_HOSTS } from "./check.js";
+import { timed, cachedText, rdap, ageText, limited, json, loadTopSites, OPENPHISH, URLHAUS_HOSTS } from "./check.js";
 import { brandLookalike, daysBetween } from "../../lib/checks.js";
 
 // Kept to 24 so one lookup stays within Cloudflare's free-plan request limit.
@@ -37,14 +37,14 @@ async function probe(domain) {
   }
 }
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (limited(ip)) return json({ error: "Too many checks in a minute. Please wait a moment and try again." }, 429);
   const name = cleanName(new URL(request.url).searchParams.get("q") || "");
   if (!name) return json({ error: "Type a name using letters, numbers or hyphens, like rafikicheck." }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__lookup-cache-v3?q=" + name);
+  const key = new Request("https://rafikicheck.com/__lookup-cache-v4?q=" + name);
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -58,6 +58,7 @@ export async function onRequestGet({ request }) {
   if (feeds[1].status === "fulfilled") for (const l of feeds[1].value.split("\n")) { if (l && !l.startsWith("#")) listedHosts.add(l.trim().split(/\s+/).pop().toLowerCase().replace(/^www\./, "")); }
 
   const domains = found.filter(Boolean);
+  const top = await loadTopSites(env, request);
   const now = new Date();
   // Registration dates for the first few registered domains (keeps us within request limits).
   await Promise.all(domains.filter((d) => d.registered === true).slice(0, 6).map(async (d) => {
@@ -69,6 +70,8 @@ export async function onRequestGet({ request }) {
 
   for (const d of domains) {
     d.flags = [];
+    const rank = top.get(d.domain);
+    if (rank) d.flags.push({ status: "good", text: `Top ${rank <= 1000 ? "1,000" : "10,000"} website worldwide` });
     if (listedHosts.has(d.domain)) d.flags.push({ status: "bad", text: "On a public blocklist" });
     const b = brandLookalike(d.domain);
     if (b && b.exact) d.flags.push({ status: "info", text: `Uses the ${b.name} name. Main site: ${b.domains[0]}` });
