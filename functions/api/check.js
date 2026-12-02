@@ -251,7 +251,7 @@ async function runCheck(input, top = new Map()) {
         }
         if (r.transferred && daysBetween(r.transferred, now) < 90) add("warn", `The domain moved to a new registrar on ${fmt(r.transferred)}. A recent move can mean a new owner.`);
         if (r.status.some((s) => /hold|serverhold|clienthold/i.test(s))) add("bad", "The domain registry has put this domain on hold, which often happens after abuse reports.");
-        if (r.registrar) add("info", `Registrar: ${r.registrar}.`);
+        if (r.registrar) add("info", `Registrar: ${String(r.registrar).replace(/\.+$/, "")}.`);
         if (ct.status === "fulfilled" && ct.value && ct.value.first && r.registered) {
           const gap = daysBetween(ct.value.first, r.registered);
           if (gap > 60) reregistered = true;
@@ -332,7 +332,7 @@ async function handle(request, raw, env) {
   if (n.error) return json({ error: n.error }, 400);
 
   const cache = caches.default;
-  const key = new Request("https://rafikicheck.com/__check-cache-v4?u=" + encodeURIComponent(scrubbed(n.url)));
+  const key = new Request("https://rafikicheck.com/__check-cache-v5?u=" + encodeURIComponent(scrubbed(n.url)));
   const hit = await cache.match(key);
   if (hit) return new Response(hit.body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-cache": "hit" } });
 
