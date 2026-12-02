@@ -20,3 +20,12 @@ docs/images/       screenshots
 Add screenshots of the hero and the "Been scammed" section to `docs/images/`.
 
 Rafiki Check is independent and not affiliated with Rafiki Microfinance Bank.
+
+## Link checker (early version)
+
+Paste a link on the home page, or open `https://rafikicheck.com/?url=example.com`. The API is `GET /api/check?url=...` or `POST /api/check` with `{"url": "..."}`.
+
+It checks scam blocklists (OpenPhish, URLhaus), domain registration (RDAP), certificate history (crt.sh), brand look-alikes, free hosting platforms and the page itself. For now it answers only No or Maybe. Logic lives in `lib/checks.js` and `functions/api/check.js`.
+
+![Checker result](docs/images/checker-result-desktop.png)
+

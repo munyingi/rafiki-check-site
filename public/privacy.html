@@ -20,6 +20,7 @@
   <table style="width:100%; border-collapse:collapse; font-size:15px;">
     <tr style="text-align:left; border-bottom:1px solid #e3e0d6;"><th style="padding:8px 8px 8px 0;">Data</th><th style="padding:8px;">Purpose</th><th style="padding:8px;">Legal basis</th><th style="padding:8px 0 8px 8px;">Kept for</th></tr>
     <tr style="border-bottom:1px solid #e3e0d6;"><td style="padding:8px 8px 8px 0;">Emails you send us</td><td style="padding:8px;">Answer you, handle appeals and legal requests</td><td style="padding:8px;">Legitimate interest (Art. 6(1)(f)) and legal obligations (Art. 6(1)(c))</td><td style="padding:8px 0 8px 8px;">Up to 24 months after the matter is closed</td></tr>
+    <tr style="border-bottom:1px solid #e3e0d6;"><td style="padding:8px 8px 8px 0;">Links you check (cleaned, without the part after "?") and the result</td><td style="padding:8px;">Run the check and show you the result</td><td style="padding:8px;">Legitimate interest (Art. 6(1)(f))</td><td style="padding:8px 0 8px 8px;">Cached up to 30 minutes, not linked to you</td></tr>
     <tr><td style="padding:8px 8px 8px 0;">Anonymous visit statistics (pages viewed, country, browser type)</td><td style="padding:8px;">Understand how the site is used</td><td style="padding:8px;">Legitimate interest (Art. 6(1)(f))</td><td style="padding:8px 0 8px 8px;">As set by Cloudflare Web Analytics</td></tr>
   </table>
 
@@ -30,7 +31,8 @@
   <p>Cloudflare, Inc. hosts the site, forwards email sent to hello@rafikicheck.com and provides visit statistics, acting as our processor. Cloudflare may process data outside the EU, including in the United States, under the EU-US Data Privacy Framework and the EU Standard Contractual Clauses. We do not share your data with anyone else unless the law requires it.</p>
 
   <h2>Links you submit</h2>
-  <p>When the link checker opens, please don't submit links that contain personal data, passwords or login tokens. We will remove such parts automatically where we can.</p>
+  <p>When you check a link, our server removes everything after "?" or "#" (where login tokens and personal details usually sit), then looks up the remaining address. To do that it visits the page once and asks these public services about the domain: OpenPhish and URLhaus (scam and malware blocklists), rdap.org and the domain registries (registration dates) and crt.sh (security certificate history). They see our server, not you.</p>
+  <p>We don't store the links you check against your name or IP address and we don't keep a history of your checks. The result for each cleaned address is cached on Cloudflare for up to 30 minutes so repeat checks are fast. Your IP address is held briefly in memory to stop abuse (too many checks per minute) and is not saved. Please still avoid checking links that contain personal data in the address itself.</p>
 
   <h2>Your rights</h2>
   <p>You can ask to access, correct or delete your data, to restrict or object to its use, and to receive it in a portable format. Email <a href="mailto:hello@rafikicheck.com">hello@rafikicheck.com</a>; we reply within one month. You may also complain to the Finnish Data Protection Ombudsman (tietosuoja.fi) or the data protection authority where you live.</p>

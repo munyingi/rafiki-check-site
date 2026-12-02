@@ -215,3 +215,29 @@ footer.site .links { display: flex; gap: 20px; flex-wrap: wrap; }
   .faq details p { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Checker */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+form.checker { display: flex; gap: 10px; margin-top: 32px; max-width: 560px; }
+form.checker input {
+  flex: 1; min-width: 0; padding: 14px 18px; border-radius: 999px; border: 1.5px solid var(--ink);
+  background: var(--surface); color: var(--ink); font-size: 16px; font-family: inherit;
+}
+form.checker input:focus { outline: 3px solid var(--green-soft); border-color: var(--green); }
+form.checker button[disabled] { opacity: 0.6; cursor: wait; }
+.hero .note a { color: var(--muted); }
+.mock .bar .goes { color: var(--muted); }
+.verdict.maybe { background: var(--amber-soft); }
+.verdict.maybe .label { color: var(--amber); }
+.verdict .headline { margin: 6px 0 0; font-size: 15px; font-weight: 600; }
+.reasons .ic { flex: 0 0 18px; font-weight: 800; text-align: center; }
+.f-bad .ic { color: var(--red); }
+.f-warn .ic { color: var(--amber); }
+.f-good .ic { color: var(--green); }
+.f-info .ic { color: var(--muted); }
+.f-info { color: var(--muted); }
+.mock .loading { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+.mock .fine a { color: var(--muted); }
+@media (max-width: 520px) {
+  form.checker { flex-direction: column; }
+}
