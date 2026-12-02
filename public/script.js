@@ -13,7 +13,7 @@
     e.preventDefault();
     var email = form.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show("Please enter a valid email address."); return; }
-    if (!form.consent.checked) { show("Please tick the box to agree to the launch email."); return; }
+    if (!form.consent.checked) { show("Please tick the box to agree to the early access email."); return; }
 
     btn.disabled = true;
     show("Adding you…");
@@ -31,7 +31,7 @@
       var data = await res.json().catch(function () { return {}; });
       if (res.ok) {
         form.reset();
-        show(data.message || "You're on the list. We'll email you at launch.");
+        show(data.message || "You're on the list. We'll email your invite.");
       } else {
         show(data.message || "Something went wrong. Please try again.");
       }

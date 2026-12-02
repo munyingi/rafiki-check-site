@@ -2,9 +2,9 @@
 
 Free scam checker for websites and apps. Paste a link and get **Yes**, **Maybe** or **No**, with the reasons.
 
-This repository holds the launch website: a landing page with scam warning signs, what to do after a scam (Kenya and Finland), and a waitlist.
+This repository holds the launch website: a landing page with scam warning signs, what to do after a scam (Kenya and Finland), and early access sign-up.
 
-- Live site: https://rafiki-check-site.pages.dev (rafikicheck.com coming soon)
+- Live site: https://rafikicheck.com
 - Hosting: Cloudflare Pages, with the waitlist stored in Workers KV
 - Deploy steps: see [DEPLOY.md](DEPLOY.md)
 

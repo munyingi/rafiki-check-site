@@ -25,24 +25,24 @@ export async function onRequestPost({ request, env }) {
   }
 
   // Honeypot: real people never fill this hidden field.
-  if (data.website) return json({ message: "You're on the list. We'll email you at launch." });
+  if (data.website) return json({ message: "You're on the list. We'll email your invite." });
 
   const email = String(data.email || "").trim().toLowerCase();
   if (email.length > 254 || !EMAIL_RE.test(email)) {
     return json({ message: "Please enter a valid email address." }, 400);
   }
   if (data.consent !== true) {
-    return json({ message: "Please agree to the launch email first." }, 400);
+    return json({ message: "Please agree to the early access email first." }, 400);
   }
   const country = COUNTRIES.has(data.country) ? data.country : "OTHER";
 
   const existing = await env.WAITLIST.get(email);
   if (existing) {
-    return json({ message: "You're already on the list. We'll email you at launch." });
+    return json({ message: "You're already on the list. We'll email your invite." });
   }
 
   await env.WAITLIST.put(email, JSON.stringify({ country, consentAt: new Date().toISOString() }));
-  return json({ message: "You're on the list. We'll email you at launch." });
+  return json({ message: "You're on the list. We'll email your invite." });
 }
 
 export function onRequestGet() {
