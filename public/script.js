@@ -112,27 +112,42 @@
     });
     nodes.push(ul);
 
-    nodes.push(el("p", "lk-head", r.apps.length ? "Apps with this name (App Store):" : "No App Store apps found with this name."));
-    if (r.apps.length) {
-      var al = el("ul", "lk-list");
-      r.apps.forEach(function (a) {
+    var appsHead = el("p", "lk-head", "Looking for apps in the App Store…");
+    var al = el("ul", "lk-list");
+    nodes.push(appsHead, al);
+    loadApps(r.name, appsHead, al);
         var li = el("li");
-        var link = el("a", null, a.name);
-        link.href = a.url; link.target = "_blank"; link.rel = "noopener noreferrer";
-        var strong = el("strong"); strong.appendChild(link);
-        li.appendChild(strong);
-        var meta = "by " + a.developer + (a.since ? " · since " + a.since.slice(0, 4) : "") +
-          " · " + (a.ratings ? a.ratings.toLocaleString() + " ratings" + (a.rating ? ", " + a.rating + "★" : "") : "no ratings yet");
-        li.appendChild(el("div", "lk-age", meta));
-        al.appendChild(li);
-      });
-      nodes.push(al);
-    }
     var play = el("a", null, "Search Google Play for “" + r.name + "”");
     play.href = r.playSearch; play.target = "_blank"; play.rel = "noopener noreferrer";
     var pp = el("p", "lk-head"); pp.appendChild(play); nodes.push(pp);
     nodes.push(el("p", "fine", "A quick look only. Choose Check on any address for the full check. Check that an app's developer name matches the real company."));
     show(nodes);
+  }
+
+  function loadApps(name, head, list) {
+    var countries = ["us", "gb", "ng", "in"];
+    Promise.all(countries.map(function (c) {
+      return fetch("https://itunes.apple.com/search?entity=software&limit=6&country=" + c + "&term=" + encodeURIComponent(name))
+        .then(function (r) { return r.ok ? r.json() : { results: [] }; })
+        .catch(function () { return { results: [] }; });
+    })).then(function (lists) {
+      var seen = {}, all = [], n = name.toLowerCase().replace(/[\s-]/g, "");
+      lists.forEach(function (l) { (l.results || []).forEach(function (a) { if (!seen[a.trackId]) { seen[a.trackId] = 1; all.push(a); } }); });
+      var match = all.filter(function (a) { return a.trackName.toLowerCase().replace(/[\s-]/g, "").indexOf(n) !== -1 || String(a.sellerName || "").toLowerCase().replace(/[\s-]/g, "").indexOf(n) !== -1; });
+      match.sort(function (a, b) { return (b.userRatingCount || 0) - (a.userRatingCount || 0); });
+      match = match.slice(0, 5);
+      head.textContent = match.length ? "Apps with this name (App Store):" : "No App Store apps found with this name.";
+      match.forEach(function (a) {
+        var li = el("li");
+        var link = el("a", null, a.trackName);
+        link.href = a.trackViewUrl; link.target = "_blank"; link.rel = "noopener noreferrer";
+        var strong = el("strong"); strong.appendChild(link); li.appendChild(strong);
+        var meta = "by " + (a.sellerName || a.artistName) + (a.releaseDate ? " · since " + a.releaseDate.slice(0, 4) : "") +
+          " · " + (a.userRatingCount ? a.userRatingCount.toLocaleString() + " ratings" + (a.averageUserRating ? ", " + (Math.round(a.averageUserRating * 10) / 10) + "★" : "") : "no ratings yet");
+        li.appendChild(el("div", "lk-age", meta));
+        list.appendChild(li);
+      });
+    }).catch(function () { head.textContent = "Couldn't reach the App Store just now."; });
   }
 
   function lookup(value) {
