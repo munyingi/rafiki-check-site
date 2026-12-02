@@ -56,7 +56,7 @@
   function check(value) {
     var btn = form.querySelector("button");
     btn.disabled = true; btn.textContent = "Checking…";
-    show([el("div", "example-tag", "Checking"), el("p", "loading", "Looking up blocklists, domain records, certificates and the page itself. This takes up to 20 seconds.")]);
+    show([el("div", "example-tag", "Checking"), el("p", "loading", "Checking scam lists, domain records, certificate history and the page itself. This usually takes about ten seconds.")]);
     if (window.matchMedia("(max-width: 960px)").matches) box.scrollIntoView({ behavior: "smooth", block: "start" });
 
     fetch("/api/check", {
@@ -73,7 +73,7 @@
       .catch(function (e) {
         show([el("div", "example-tag", "Couldn't check"), el("p", "loading", e.message || "Something went wrong. Please try again.")]);
       })
-      .then(function () { btn.disabled = false; btn.textContent = "Check link"; });
+      .then(function () { btn.disabled = false; btn.textContent = "Check now"; });
   }
 
   form.addEventListener("submit", function (e) {

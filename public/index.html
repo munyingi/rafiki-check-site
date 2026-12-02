@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rafiki Check: check a link before you pay</title>
-  <meta name="description" content="Rafiki Check is a free scam checker. Paste a link to a website or app and get Yes, Maybe or No, with the reasons.">
-  <meta property="og:title" content="Rafiki Check: check a link before you pay">
-  <meta property="og:description" content="Free scam checker for websites and apps. Yes, Maybe or No, with the reasons.">
+  <title>Rafiki Check: free website and link scam checker</title>
+  <meta name="description" content="Free scam checker. Paste a website or link and see in seconds whether it shows warning signs of a scam, and why.">
+  <meta property="og:title" content="Rafiki Check: check a link before you click or pay">
+  <meta property="og:description" content="Free scam checker. Paste a website or link and see the warning signs, explained in plain words.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafikicheck.com/">
   <meta name="theme-color" content="#f6f4ee">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/styles.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,34 +36,33 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Free scam checker · launching now</span>
-        <h1>Check the link before you pay.</h1>
-        <p class="lead">Paste a link to any website, online shop or app. Rafiki Check looks at who is behind it and how it behaves, then gives you an answer with the reasons, in plain language.</p>
+        <span class="eyebrow">Free website and link checker</span>
+        <h1>Check a link before you click or pay.</h1>
+        <p class="lead">Paste a website or a link someone sent you. In about ten seconds, Rafiki Check shows any warning signs it finds and explains each one in plain words, so you can decide whether to go ahead, walk away or report it.</p>
         <form class="checker" id="checker" novalidate>
-          <label for="link" class="sr">Link to check</label>
-          <input id="link" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a link, e.g. shop-example.com" required>
-          <button class="btn btn-primary" type="submit">Check link</button>
+          <label for="link" class="sr">Website or link to check</label>
+          <input id="link" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a website or link" required>
+          <button class="btn btn-primary" type="submit">Check now</button>
         </form>
-        <p class="note">Free, no sign-up. We remove anything after a "?" in the link before checking. <a href="#tips">Spot a scam</a> · <a href="#help">I've been scammed</a></p>
+        <p class="note">Free, no sign-up, no ads. Our server visits the link for you, so you don't have to open it. <a href="#tips">Spot a scam</a> · <a href="#help">I've been scammed</a></p>
       </div>
 
       <div class="mock" id="result" aria-live="polite" aria-label="Rafiki Check result">
         <div class="example-tag">Example result</div>
-        <div class="bar">🔗 <strong>mega-deals-outlet.example</strong></div>
+        <div class="bar">🔗 <strong>safaricom-bonus-refund.top</strong></div>
         <div class="verdict no">
           <div class="top">
             <span class="label">No</span>
-            <span class="score"><b>14</b> / 100</span>
           </div>
+          <p class="headline">Serious warning signs. Don't pay, log in or share codes here.</p>
           <ul class="reasons">
-            <li><span class="x">✕</span> Domain changed owner 25 days ago</li>
-            <li><span class="x">✕</span> Page code matches known fake shops</li>
-            <li><span class="x">✕</span> 60 five-star reviews posted this week</li>
-            <li><span class="x">✕</span> Prices far below normal market prices</li>
-            <li><span class="ok">✓</span> Valid security certificate</li>
+            <li class="f-bad"><span class="ic">✕</span><span>The address looks like Safaricom / M-Pesa, but it isn't their real website.</span></li>
+            <li class="f-bad"><span class="ic">✕</span><span>The domain was registered only 3 days ago.</span></li>
+            <li class="f-warn"><span class="ic">!</span><span>The page uses pressure words like "account suspended".</span></li>
+            <li class="f-good"><span class="ic">✓</span><span>Not on the public scam blocklists we check. New scams often aren't listed yet.</span></li>
           </ul>
         </div>
-        <p class="fine">An automated opinion, not a guarantee. Always verify before you pay.</p>
+        <p class="fine">An automated opinion based on public information, not a guarantee.</p>
       </div>
     </div>
   </section>
@@ -72,10 +71,10 @@
   <section class="facts" aria-label="Rafiki Check at a glance">
     <div class="wrap">
       <div class="grid">
-        <div class="fact"><div class="big">3</div><p>Clear answers: Yes, Maybe or No</p></div>
-        <div class="fact"><div class="big">10+</div><p>Checks on every link, more coming</p></div>
-        <div class="fact"><div class="big">€0</div><p>Free for everyone, always</p></div>
-        <div class="fact"><div class="big">2</div><p>Launch countries: Kenya and Finland</p></div>
+        <div class="fact"><div class="big">€0</div><p>Free for everyone, no sign-up</p></div>
+        <div class="fact"><div class="big">~10s</div><p>Typical time for one check</p></div>
+        <div class="fact"><div class="big">10+</div><p>Warning signs looked for on every link</p></div>
+        <div class="fact"><div class="big">5</div><p>Public data sources, named below</p></div>
       </div>
     </div>
   </section>
@@ -85,34 +84,61 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">How it works</span>
-        <h2>Three steps. Thirty seconds.</h2>
-        <p>You don't need to be a tech expert. Rafiki Check does the detective work and explains what it found in plain language.</p>
+        <h2>Think before you click.</h2>
+        <p>You don't need any technical knowledge. Rafiki Check does the looking up and tells you what it found, and why it matters.</p>
       </div>
       <div class="steps">
         <div class="card step">
           <div class="num">01</div>
-          <h3>Paste the link</h3>
-          <p>A website, an online shop, an app store link, or a link someone sent you by SMS or WhatsApp.</p>
+          <h3>Paste the address</h3>
+          <p>A website, an online shop, or a link from an SMS, email or WhatsApp message. Copy it, don't open it.</p>
         </div>
         <div class="card step">
           <div class="num">02</div>
-          <h3>We check who is behind it</h3>
-          <p>We look at the business, the domain, the page and its reputation, safely, without you opening the site.</p>
+          <h3>We look it up for you</h3>
+          <p>Our server checks public scam lists, the domain's age and records, its certificate history and the page itself.</p>
           <div class="chips">
-            <span class="chip">Scam blocklists</span>
-            <span class="chip">Domain age and owner history</span>
-            <span class="chip">Certificate history</span>
-            <span class="chip">Copied brands</span>
-            <span class="chip">Free hosting</span>
-            <span class="chip">Risky payments</span>
-            <span class="chip">Business registers (soon)</span>
-            <span class="chip">Reviews (soon)</span>
+            <span class="chip">OpenPhish</span>
+            <span class="chip">URLhaus</span>
+            <span class="chip">Domain registries (RDAP)</span>
+            <span class="chip">Certificate logs (crt.sh)</span>
+            <span class="chip">The page itself</span>
           </div>
         </div>
         <div class="card step">
           <div class="num">03</div>
-          <h3>Get Yes, Maybe or No</h3>
-          <p>Every answer comes with the reasons, so you can decide for yourself. Older, real reviews count more than a sudden pile of new ones.</p>
+          <h3>Read the signs, then decide</h3>
+          <p>You get an answer and every sign behind it, good and bad. If something still feels wrong, trust that feeling and don't pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Can and can't check -->
+  <section style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Before you check</span>
+        <h2>What Rafiki Check can and can't check.</h2>
+      </div>
+      <div class="scope">
+        <div class="card can">
+          <h3>✓ It can check</h3>
+          <ul>
+            <li>Website addresses, like <i>shop-example.com</i></li>
+            <li>Online shops and login pages</li>
+            <li>Links from SMS, email, WhatsApp and social media</li>
+            <li>Shortened links, like bit.ly (we follow them to the real address)</li>
+          </ul>
+        </div>
+        <div class="card cant">
+          <h3>✕ Not yet</h3>
+          <ul>
+            <li>Phone numbers and M-Pesa till or paybill numbers</li>
+            <li>Email addresses</li>
+            <li>Apps in the app stores</li>
+            <li>Social media profiles and crypto wallet addresses</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -123,23 +149,23 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">What the answers mean</span>
-        <h2>An honest opinion, not a green light.</h2>
+        <h2>A warning tool, not a seal of approval.</h2>
       </div>
       <div class="answers">
-        <div class="card answer yes">
-          <span class="tag">Yes</span><span class="range">70 to 99</span>
-          <p>We found no serious red flags and a real track record, like a registered business, years of history or long-standing reviews.</p>
+        <div class="card answer no">
+          <span class="tag">No</span>
+          <p>We found serious warning signs, such as a copied brand name, a listing on a scam blocklist or a password form on a free hosting page. Don't pay, log in or share codes.</p>
         </div>
         <div class="card answer maybe">
-          <span class="tag">Maybe</span><span class="range">40 to 69</span>
-          <p>Mixed signals, or too little evidence yet. Common for new shops. Check further before you pay.</p>
+          <span class="tag">Maybe</span>
+          <p>We found no serious warning signs. That doesn't prove the site is safe: brand-new scams can look clean, and honest new shops often land here too. Check further before you pay.</p>
         </div>
-        <div class="card answer no">
-          <span class="tag">No</span><span class="range">1 to 39</span>
-          <p>Serious red flags. Don't pay, don't log in and don't share codes or card details.</p>
+        <div class="card answer yes">
+          <span class="tag">Yes</span><span class="range">coming later</span>
+          <p>Only when a site also has a clear track record, like a registered business and years of genuine reviews. We don't give Yes yet, because we can't check those things yet.</p>
         </div>
       </div>
-      <div class="disclaimer"><b>Early version:</b> for now the checker only answers No or Maybe. A Yes needs track-record checks (business registers, long-standing reviews) that we are still building. Rafiki Check never says a site is 100% safe. A "Yes" is not a guarantee, and you stay in charge of your decision. Site owners can ask us to review a rating.</div>
+      <div class="disclaimer">Treat every result as one check among several. Scammers set up new sites every day, and a scam may show no signs on its first day. Where you can, pay in a way that lets you dispute the charge. Site owners who think a result is wrong can <a href="/ratings-and-appeals.html">ask for a free review</a>.</div>
     </div>
   </section>
 
@@ -148,8 +174,8 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Spot a scam yourself</span>
-        <h2>Six warning signs to know today.</h2>
-        <p>Most scams follow the same patterns. If you see two or more of these, stop.</p>
+        <h2>Six signs you can spot yourself.</h2>
+        <p>Most scams repeat the same tricks. If you notice two or more of these, stop and check again.</p>
       </div>
       <div class="tips">
         <div class="tip"><div class="num">01</div><h3>Too cheap to be true</h3><p>Big brands at half price, phones for a fraction of their value. Real shops can't sell that cheap.</p></div>
@@ -167,8 +193,8 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">I've been scammed</span>
-        <h2>Act in the first hour.</h2>
-        <p>The faster you act, the better the chance your bank or mobile money provider can stop the money. It is not your fault. Scams fool smart people every day.</p>
+        <h2>Act fast. It's not your fault.</h2>
+        <p>The sooner you contact your bank or mobile money provider, the better the chance they can stop or reverse the payment. Scams are built to fool careful people, and reporting one helps protect others.</p>
       </div>
       <div class="help">
         <div class="card">
@@ -211,15 +237,16 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Questions</span>
-        <h2>Good to know.</h2>
+        <h2>Common questions.</h2>
       </div>
       <div class="faq">
-        <details><summary><span class="n">01</span>Is Rafiki Check free?</summary><p>Yes. Checking a link will always be free for everyone.</p></details>
-        <details><summary><span class="n">02</span>Does "Yes" mean a site is safe?</summary><p>No. Right now the checker doesn't give Yes at all. When it does, "Yes" will mean we found no serious red flags and a real track record. It will be an automated opinion based on public information, not a guarantee. Always use payment methods that protect you.</p></details>
-        <details><summary><span class="n">03</span>Which countries do you cover?</summary><p>We can check websites from anywhere. We start with extra local knowledge for Kenya and Finland, like local banks, mobile money and common local scams, and will add more countries over time.</p></details>
-        <details><summary><span class="n">04</span>Do you track me?</summary><p>No. We use no advertising or tracking cookies, and we never sell data. See our <a href="/privacy.html">privacy notice</a>.</p></details>
-        <details><summary><span class="n">05</span>I own a website and think its rating is wrong.</summary><p>Owners can ask for a free review and prove ownership of their site. We will recheck it and fix mistakes. See our <a href="/ratings-and-appeals.html">Ratings and appeals policy</a>.</p></details>
-        <details><summary><span class="n">06</span>Is this connected to a bank?</summary><p>No. Rafiki Check is an independent project and is not affiliated with Rafiki Microfinance Bank or any other bank.</p></details>
+        <details><summary><span class="n">01</span>Is it really free?</summary><p>Yes. Checking a link is free, with no sign-up and no ads. We don't sell data and we don't charge site owners for better results.</p></details>
+        <details><summary><span class="n">02</span>Does "Maybe" mean the site is safe?</summary><p>No. "Maybe" means our checks found no serious warning signs. A new scam can look clean on its first day, so look for the signs above and pay in a way you can dispute.</p></details>
+        <details><summary><span class="n">03</span>Is it safe to paste a suspicious link here?</summary><p>Yes. Pasting a link doesn't open it on your device. Our server visits it instead, and removes anything after "?" or "#" first, because that part can hold codes or personal details.</p></details>
+        <details><summary><span class="n">04</span>Which countries do you cover?</summary><p>You can check websites from anywhere. We also know the brands people get impersonated as in Kenya and Finland, like Safaricom, KRA, Posti and Kela, and we're adding more countries.</p></details>
+        <details><summary><span class="n">05</span>Do you track me?</summary><p>No. There are no advertising or tracking cookies, and we don't keep a history of what you check. See the <a href="/privacy.html">privacy notice</a>.</p></details>
+        <details><summary><span class="n">06</span>I own a website and think the result is wrong.</summary><p>Email us and we'll recheck it for free and correct any mistake. See the <a href="/ratings-and-appeals.html">ratings and appeals policy</a>.</p></details>
+        <details><summary><span class="n">07</span>Is Rafiki Check part of a bank?</summary><p>No. Rafiki Check is independent and isn't affiliated with Rafiki Microfinance Bank or any other bank.</p></details>
       </div>
     </div>
   </section>
@@ -239,6 +266,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=2" defer></script>
+<script src="/script.js?v=3" defer></script>
 </body>
 </html>

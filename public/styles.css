@@ -241,3 +241,11 @@ form.checker button[disabled] { opacity: 0.6; cursor: wait; }
 @media (max-width: 520px) {
   form.checker { flex-direction: column; }
 }
+
+/* Scope */
+.scope { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.scope ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+.scope li { margin: 6px 0; }
+.scope .can h3 { color: var(--green); }
+.scope .cant h3 { color: var(--red); }
+@media (max-width: 960px) { .scope { grid-template-columns: 1fr; } }

@@ -1,6 +1,6 @@
 # Rafiki Check
 
-Free scam checker for websites and apps. Paste a link and get **Yes**, **Maybe** or **No**, with the reasons.
+Free scam checker for websites and apps. Paste a website or link and see the warning signs, explained in plain words. Answers are **No** or **Maybe** for now; **Yes** comes once track-record checks exist.
 
 This repository holds the launch website: a landing page with scam warning signs, what to do after a scam (Kenya and Finland).
 
