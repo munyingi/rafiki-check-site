@@ -329,3 +329,18 @@ h3.team { margin: 36px 0 14px; color: var(--green); }
 .join-facts b { font-size: 26px; letter-spacing: -0.02em; }
 .join-facts span { color: #cde9dc; font-size: 14px; }
 @media (max-width: 720px) { .join-facts { grid-template-columns: 1fr 1fr; } .join-hero { padding: 64px 0 56px; } }
+
+/* Application form */
+.apply-form { margin: 28px 0; padding: 28px; }
+.apply-form h3 { margin: 0 0 6px; }
+.apply-form form { display: grid; gap: 16px; margin-top: 18px; }
+.apply-form .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.apply-form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.apply-form input, .apply-form select, .apply-form textarea { font: inherit; font-weight: 400; padding: 11px 12px; border: 1px solid #cfd8d3; border-radius: 10px; background: #fff; width: 100%; box-sizing: border-box; }
+.apply-form input:focus, .apply-form select:focus, .apply-form textarea:focus { outline: 2px solid #2fa57a; border-color: #2fa57a; }
+.apply-form label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.apply-form label.check input { width: auto; margin-top: 3px; }
+.apply-form .hp { position: absolute; left: -9999px; }
+.apply-form button { justify-self: start; border: 0; cursor: pointer; }
+.sent-ok { background: #e7f6ef; color: #0f6b4f; padding: 14px 16px; border-radius: 10px; font-weight: 600; }
+@media (max-width: 640px) { .apply-form { padding: 20px; } .apply-form .grid2 { grid-template-columns: 1fr; } }

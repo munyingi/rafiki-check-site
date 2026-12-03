@@ -12,7 +12,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=20">
+  <link rel="stylesheet" href="/styles.css?v=21">
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" class="logo-mark"> Rafiki Check</a><nav class="main"><a class="btn btn-ghost btn-sm" href="/">Back to home</a></nav></div></header>
@@ -25,7 +25,7 @@
       <p class="join-q">Looking for an internship?</p>
       <p class="join-lead">Help people everywhere check a link before they click or pay. Get real responsibility from day one, a mentor, a reference letter and work you can proudly show employers.</p>
       <div class="join-cta">
-        <a class="btn join-btn" href="mailto:hello@rafikicheck.com?subject=Internship%20application%3A%20">Apply now</a>
+        <a class="btn join-btn" href="#form">Apply now</a>
         <a class="join-link" href="#roles">See the 15 roles &darr;</a>
       </div>
       <div class="join-facts">
@@ -95,13 +95,70 @@
         <h2>Six steps from application to day one.</h2>
       </div>
       <ol class="apply-steps">
-        <li><b>Send your application</b> to <a href="mailto:hello@rafikicheck.com?subject=Internship%20application%3A%20">hello@rafikicheck.com</a> with the subject "Internship application: [role]". Attach your CV and a short cover letter saying why you want the role.</li>
+        <li><b>Apply online.</b> Fill in the <a href="#form">application form</a> below with your LinkedIn, a short message and your CV.</li>
         <li><b>Short interview.</b> If you're shortlisted, we invite you to a 20-minute video call.</li>
         <li><b>School introduction letter.</b> If you're on industrial attachment, ask your department, professor or attachment coordinator to write a letter introducing you and confirming your attachment dates.</li>
         <li><b>Acceptance letter.</b> We send your school an acceptance letter confirming your role, dates and supervisor.</li>
         <li><b>School approval and agreement.</b> Once your school approves the placement, you sign our intern agreement on confidentiality and ownership of work.</li>
         <li><b>Start.</b> You get your onboarding plan, your team lead and your goal for the three months. Your supervisor signs your logbook weekly and completes your school's assessment at the end.</li>
       </ol>
+
+
+      <div class="card apply-form" id="form">
+        <h3>Application form</h3>
+        <p class="muted">Fields marked * are required. Your CV must be a PDF or Word file under 5 MB.</p>
+        <p class="sent-ok" hidden>Thank you. Your application has been sent. We reply to every applicant within two weeks.</p>
+        <form action="https://formsubmit.co/hello@rafikicheck.com" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="_subject" value="Internship application (rafikicheck.com)">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://rafikicheck.com/careers.html?sent=1#form">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="grid2">
+            <label>Full name *<input type="text" name="Full name" required maxlength="120"></label>
+            <label>Email *<input type="email" name="email" required maxlength="160"></label>
+            <label>Phone (with country code)<input type="tel" name="Phone" maxlength="40" placeholder="+254 ..."></label>
+            <label>Country *<input type="text" name="Country" required maxlength="80"></label>
+            <label>University or college *<input type="text" name="University or college" required maxlength="160"></label>
+            <label>Course and year of study *<input type="text" name="Course and year" required maxlength="160"></label>
+          </div>
+          <label>Role you are applying for *
+            <select name="Role" required>
+            <option value="">Choose a role</option>
+            <option>Growth Team Lead (Intern)</option>
+            <option>Partnerships Associate Intern, Africa</option>
+            <option>Partnerships Associate Intern, Global</option>
+            <option>Social Media Marketing Intern</option>
+            <option>Digital Content and Video Production Intern</option>
+            <option>Communications and Public Relations Intern</option>
+            <option>Business Development Team Lead (Intern)</option>
+            <option>Sales and Business Development Intern</option>
+            <option>Grants and Proposal Writing Intern</option>
+            <option>Investor Relations Intern</option>
+            <option>Finance and Accounts Intern</option>
+            <option>Customer Success Intern</option>
+            <option>Legal and Compliance Intern</option>
+            <option>Market Research Analyst Intern</option>
+            <option>Project Coordination Intern</option>
+            </select>
+          </label>
+          <div class="grid2">
+            <label>Available from *<input type="date" name="Available from" required></label>
+            <label>Status *
+              <select name="Status" required>
+                <option value="">Choose one</option>
+                <option>Student on industrial attachment</option>
+                <option>Graduate (last two years)</option>
+              </select>
+            </label>
+            <label>LinkedIn profile *<input type="url" name="LinkedIn" required placeholder="https://www.linkedin.com/in/..."></label>
+            <label>Other social or portfolio link<input type="url" name="Other link" placeholder="X, Instagram, TikTok, GitHub, portfolio"></label>
+          </div>
+          <label>Why do you want this role? *<textarea name="Message" required rows="6" maxlength="3000" placeholder="Tell us about yourself, your skills and why this role suits you."></textarea></label>
+          <label>Upload your CV *<input type="file" name="CV" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+          <label class="check"><input type="checkbox" name="Consent" value="Yes" required> I confirm these details are true and agree that Rafiki Check uses them to assess my application, as set out in the <a href="/privacy.html">privacy notice</a>. *</label>
+          <button class="btn join-btn" type="submit">Send application</button>
+        </form>
+      </div>
 
       <div class="disclaimer"><b>Who can apply:</b> university and college students on industrial attachment, and graduates from the last two years. We welcome applicants from every background. We never ask applicants to pay any fee. If anyone asks you for money for a Rafiki Check internship, it isn't us; please tell us at hello@rafikicheck.com.</div>
       <p class="muted" style="font-size:14px;margin-top:16px;">We use the details you send only to assess your application. See the <a href="/privacy.html">privacy notice</a>.</p>
@@ -112,5 +169,6 @@
 <footer class="site"><div class="wrap"><div>© 2026 Rafiki Check. Independent. Not affiliated with any bank or business.</div><div class="links"><a href="/careers.html">Careers</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/ratings-and-appeals.html">Ratings and appeals</a>
       <a href="https://www.facebook.com/profile.php?id=61597147051397" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.linkedin.com/company/rafikicheck" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
+<script src="/careers.js"></script>
 </body>
 </html>
