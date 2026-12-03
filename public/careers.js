@@ -18,3 +18,8 @@
     letter.required = /attachment/i.test(status.value);
   });
 })();
+(function () {
+  var role = new URLSearchParams(location.search).get('role');
+  var sel = document.querySelector('.apply-form select[name=Role]');
+  if (role && sel) [].forEach.call(sel.options, function (o) { if (o.text === role) sel.value = o.value || o.text; });
+})();
