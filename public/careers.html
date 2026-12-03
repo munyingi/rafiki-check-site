@@ -95,9 +95,9 @@
         <h2>Six steps from application to day one.</h2>
       </div>
       <ol class="apply-steps">
-        <li><b>Apply online.</b> Fill in the <a href="#form">application form</a> below with your LinkedIn, a short message and your CV.</li>
+        <li><b>Apply online.</b> Fill in the <a href="#form">application form</a> below with your LinkedIn, a short message, your CV and, if you're on attachment, your lecturer's introduction letter.</li>
         <li><b>Short interview.</b> If you're shortlisted, we invite you to a 20-minute video call.</li>
-        <li><b>School introduction letter.</b> If you're on industrial attachment, ask your department, professor or attachment coordinator to write a letter introducing you and confirming your attachment dates.</li>
+        <li><b>School introduction letter.</b> If you're on industrial attachment, ask your lecturer, department or attachment coordinator for a signed letter introducing you, asking us to take you on and confirming your attachment dates. Upload it with your application.</li>
         <li><b>Acceptance letter.</b> We send your school an acceptance letter confirming your role, dates and supervisor.</li>
         <li><b>School approval and agreement.</b> Once your school approves the placement, you sign our intern agreement on confidentiality and ownership of work.</li>
         <li><b>Start.</b> You get your onboarding plan, your team lead and your goal for the three months. Your supervisor signs your logbook weekly and completes your school's assessment at the end.</li>
@@ -106,7 +106,7 @@
 
       <div class="card apply-form" id="form">
         <h3>Application form</h3>
-        <p class="muted">Fields marked * are required. Your CV must be a PDF or Word file under 5 MB.</p>
+        <p class="muted">Fields marked * are required. Upload your CV and, if you're on industrial attachment, your lecturer's introduction letter (each under 5 MB).</p>
         <p class="sent-ok" hidden>Thank you. Your application has been sent. We reply to every applicant within two weeks.</p>
         <form action="https://formsubmit.co/hello@rafikicheck.com" method="POST" enctype="multipart/form-data">
           <input type="hidden" name="_subject" value="Internship application (rafikicheck.com)">
@@ -155,6 +155,7 @@
           </div>
           <label>Why do you want this role? *<textarea name="Message" required rows="6" maxlength="3000" placeholder="Tell us about yourself, your skills and why this role suits you."></textarea></label>
           <label>Upload your CV *<input type="file" name="CV" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+          <label>Introduction letter from your lecturer or school<input type="file" name="Lecturer letter" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"><span class="muted" style="font-weight:400;font-size:13px;">Required for students on industrial attachment: a signed letter from your lecturer, department or attachment coordinator asking us to take you on. PDF, Word or a clear photo, under 5 MB.</span></label>
           <label class="check"><input type="checkbox" name="Consent" value="Yes" required> I confirm these details are true and agree that Rafiki Check uses them to assess my application, as set out in the <a href="/privacy.html">privacy notice</a>. *</label>
           <button class="btn join-btn" type="submit">Send application</button>
         </form>
@@ -169,6 +170,6 @@
 <footer class="site"><div class="wrap"><div>© 2026 Rafiki Check. Independent. Not affiliated with any bank or business.</div><div class="links"><a href="/careers.html">Careers</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/ratings-and-appeals.html">Ratings and appeals</a>
       <a href="https://www.facebook.com/profile.php?id=61597147051397" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.linkedin.com/company/rafikicheck" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
-<script src="/careers.js"></script>
+<script src="/careers.js?v=2"></script>
 </body>
 </html>

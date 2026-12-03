@@ -5,9 +5,16 @@
     if (ok) ok.hidden = false;
     if (form) form.hidden = true;
   }
-  var cv = document.querySelector('.apply-form input[type=file]');
-  if (cv) cv.addEventListener('change', function () {
-    var f = cv.files[0];
-    cv.setCustomValidity(f && f.size > 5 * 1024 * 1024 ? 'Please upload a CV under 5 MB.' : '');
+  var files = document.querySelectorAll('.apply-form input[type=file]');
+  files.forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      var f = inp.files[0];
+      inp.setCustomValidity(f && f.size > 5 * 1024 * 1024 ? 'Please upload a file under 5 MB.' : '');
+    });
+  });
+  var status = document.querySelector('.apply-form select[name=Status]');
+  var letter = document.querySelector('.apply-form input[name="Lecturer letter"]');
+  if (status && letter) status.addEventListener('change', function () {
+    letter.required = /attachment/i.test(status.value);
   });
 })();
