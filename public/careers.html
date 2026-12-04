@@ -12,7 +12,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="/styles.css?v=22">
+  <link rel="stylesheet" href="/styles.css?v=23">
 </head>
 <body>
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/favicon.svg" width="32" height="32" alt="" class="logo-mark"> Rafiki Check</a><nav class="main"><a class="btn btn-ghost btn-sm" href="/">Back to home</a></nav></div></header>
@@ -104,60 +104,88 @@
       </ol>
 
 
-      <div class="card apply-form" id="form">
-        <h3>Application form</h3>
-        <p class="muted">Fields marked * are required. Upload your CV and, if you're on industrial attachment, your lecturer's introduction letter (each under 5 MB).</p>
-        <p class="sent-ok" hidden>Thank you. Your application has been sent. We reply to every applicant within two weeks.</p>
-        <form action="https://formsubmit.co/careers@rafikicheck.com" method="POST" enctype="multipart/form-data">
+      <div class="apply-form" id="form">
+        <div class="af-head">
+          <span class="eyebrow">Application form</span>
+          <h2>Apply in 4 short steps.</h2>
+          <p class="muted">About 5 minutes. Fields marked * are required.</p>
+        </div>
+        <p class="sent-ok" hidden>Thank you. Your application has been sent to careers@rafikicheck.com. We reply to every applicant within two weeks.</p>
+        <ol class="af-progress" aria-hidden="true"><li class="on">You</li><li>Role</li><li>Links</li><li>Documents</li></ol>
+        <form action="https://formsubmit.co/careers@rafikicheck.com" method="POST" enctype="multipart/form-data" novalidate>
           <input type="hidden" name="_subject" value="Internship application (rafikicheck.com)">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_next" value="https://rafikicheck.com/careers.html?sent=1#form">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="grid2">
-            <label>Full name *<input type="text" name="Full name" required maxlength="120"></label>
-            <label>Email *<input type="email" name="email" required maxlength="160"></label>
-            <label>Phone (with country code)<input type="tel" name="Phone" maxlength="40" placeholder="+254 ..."></label>
-            <label>Country *<input type="text" name="Country" required maxlength="80"></label>
-            <label>University or college *<input type="text" name="University or college" required maxlength="160"></label>
-            <label>Course and year of study *<input type="text" name="Course and year" required maxlength="160"></label>
-          </div>
-          <label>Role you are applying for *
-            <select name="Role" required>
-            <option value="">Choose a role</option>
-            <option>Growth Team Lead (Intern)</option>
-            <option>Partnerships Associate Intern, Africa</option>
-            <option>Partnerships Associate Intern, Global</option>
-            <option>Social Media Marketing Intern</option>
-            <option>Digital Content and Video Production Intern</option>
-            <option>Communications and Public Relations Intern</option>
-            <option>Business Development Team Lead (Intern)</option>
-            <option>Sales and Business Development Intern</option>
-            <option>Grants and Proposal Writing Intern</option>
-            <option>Investor Relations Intern</option>
-            <option>Finance and Accounts Intern</option>
-            <option>Customer Success Intern</option>
-            <option>Legal and Compliance Intern</option>
-            <option>Market Research Analyst Intern</option>
-            <option>Project Coordination Intern</option>
-            </select>
-          </label>
-          <div class="grid2">
-            <label>Available from *<input type="date" name="Available from" required></label>
-            <label>Status *
-              <select name="Status" required>
-                <option value="">Choose one</option>
-                <option>Student on industrial attachment</option>
-                <option>Graduate (last two years)</option>
+
+          <fieldset class="af-step" data-step="1">
+            <legend>Step 1 of 4 · About you</legend>
+            <div class="grid2">
+              <label>Full name *<input type="text" name="Full name" required maxlength="120" autocomplete="name"></label>
+              <label>Email *<input type="email" name="email" required maxlength="160" autocomplete="email"></label>
+              <label>Phone (with country code)<input type="tel" name="Phone" maxlength="40" placeholder="+254 ..." autocomplete="tel"></label>
+              <label>Country *<input type="text" name="Country" required maxlength="80" autocomplete="country-name"></label>
+              <label>University or college *<input type="text" name="University or college" required maxlength="160"></label>
+              <label>Course and year of study *<input type="text" name="Course and year" required maxlength="160"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="af-step" data-step="2" hidden>
+            <legend>Step 2 of 4 · Your role</legend>
+            <label>Role you are applying for *
+              <select name="Role" required>
+              <option value="">Choose a role</option>
+              <option>Growth Team Lead (Intern)</option>
+              <option>Partnerships Associate Intern, Africa</option>
+              <option>Partnerships Associate Intern, Global</option>
+              <option>Social Media Marketing Intern</option>
+              <option>Digital Content and Video Production Intern</option>
+              <option>Communications and Public Relations Intern</option>
+              <option>Business Development Team Lead (Intern)</option>
+              <option>Sales and Business Development Intern</option>
+              <option>Grants and Proposal Writing Intern</option>
+              <option>Investor Relations Intern</option>
+              <option>Finance and Accounts Intern</option>
+              <option>Customer Success Intern</option>
+              <option>Legal and Compliance Intern</option>
+              <option>Market Research Analyst Intern</option>
+              <option>Project Coordination Intern</option>
               </select>
             </label>
-            <label>LinkedIn profile *<input type="url" name="LinkedIn" required placeholder="https://www.linkedin.com/in/..."></label>
-            <label>Other social or portfolio link<input type="url" name="Other link" placeholder="X, Instagram, TikTok, GitHub, portfolio"></label>
+            <div class="grid2">
+              <label>Status *
+                <select name="Status" required>
+                  <option value="">Choose one</option>
+                  <option>Student on industrial attachment</option>
+                  <option>Graduate (last two years)</option>
+                </select>
+              </label>
+              <label>Available from *<input type="date" name="Available from" required></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="af-step" data-step="3" hidden>
+            <legend>Step 3 of 4 · Links and message</legend>
+            <div class="grid2">
+              <label>LinkedIn profile *<input type="url" name="LinkedIn" required placeholder="https://www.linkedin.com/in/..."></label>
+              <label>Other social or portfolio link<input type="url" name="Other link" placeholder="X, Instagram, TikTok, GitHub, portfolio"></label>
+            </div>
+            <label>Why do you want this role? *<textarea name="Message" required rows="7" maxlength="3000" placeholder="Tell us about yourself, your skills and why this role suits you."></textarea></label>
+          </fieldset>
+
+          <fieldset class="af-step" data-step="4" hidden>
+            <legend>Step 4 of 4 · Documents</legend>
+            <label class="drop">Your CV *<span>PDF or Word, under 5 MB</span><input type="file" name="CV" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+            <label class="drop">Introduction letter from your lecturer or school<span class="letter-note">Required if you are on industrial attachment: a signed letter from your lecturer, department or attachment coordinator asking us to take you on. PDF, Word or a clear photo, under 5 MB.</span><input type="file" name="Lecturer letter" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"></label>
+            <label class="check"><input type="checkbox" name="Consent" value="Yes" required> I confirm these details are true and agree that Rafiki Check uses them to assess my application, as set out in the <a href="/privacy.html">privacy notice</a>. *</label>
+          </fieldset>
+
+          <p class="af-error" role="alert" hidden></p>
+          <div class="af-nav">
+            <button type="button" class="btn btn-ghost af-back" hidden>Back</button>
+            <button type="button" class="btn af-next">Next</button>
+            <button type="submit" class="btn af-send" hidden>Send application</button>
           </div>
-          <label>Why do you want this role? *<textarea name="Message" required rows="6" maxlength="3000" placeholder="Tell us about yourself, your skills and why this role suits you."></textarea></label>
-          <label>Upload your CV *<input type="file" name="CV" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
-          <label>Introduction letter from your lecturer or school<input type="file" name="Lecturer letter" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png"><span class="muted" style="font-weight:400;font-size:13px;">Required for students on industrial attachment: a signed letter from your lecturer, department or attachment coordinator asking us to take you on. PDF, Word or a clear photo, under 5 MB.</span></label>
-          <label class="check"><input type="checkbox" name="Consent" value="Yes" required> I confirm these details are true and agree that Rafiki Check uses them to assess my application, as set out in the <a href="/privacy.html">privacy notice</a>. *</label>
-          <button class="btn join-btn" type="submit">Send application</button>
         </form>
       </div>
 
@@ -170,6 +198,6 @@
 <footer class="site"><div class="wrap"><div>© 2026 Rafiki Check. Independent. Not affiliated with any bank or business.</div><div class="links"><a href="/careers.html">Careers</a><a href="/contact.html">Contact</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/ratings-and-appeals.html">Ratings and appeals</a>
       <a href="https://www.facebook.com/profile.php?id=61597147051397" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.linkedin.com/company/rafikicheck" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
-<script src="/careers.js?v=3"></script>
+<script src="/careers.js?v=4"></script>
 </body>
 </html>

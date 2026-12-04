@@ -356,3 +356,36 @@ a.card.role:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,
 .role-detail h3 { font-size: 16px; margin: 18px 0 6px; }
 .role-detail ul { margin: 0; padding-left: 20px; line-height: 1.7; }
 .join-link.dark { color: #0f6b4f; }
+
+/* Careers v2: new look */
+.join-hero { position: relative; overflow: hidden; background: radial-gradient(1200px 500px at 85% -10%, rgba(184,240,214,.22), transparent 60%), linear-gradient(160deg, #0f6b4f 0%, #0b5a42 55%, #083f30 100%); }
+.join-hero::after { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 50%; border: 60px solid rgba(255,255,255,.05); }
+.careers-wrap { max-width: 960px; }
+h3.team { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+h3.team::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #2fa57a; }
+a.card.role { border: 1px solid var(--line); border-radius: 18px; background: #fff; position: relative; }
+a.card.role:hover { border-color: #2fa57a; }
+.apply-steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 12px; }
+.apply-steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 14px 58px; position: relative; }
+.apply-steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+
+/* Step-by-step form */
+.apply-form { margin: 36px 0; padding: 32px; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 20px 50px rgba(15,107,79,.08); }
+.af-head h2 { margin: 6px 0 4px; }
+.af-progress { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; padding: 0; margin: 22px 0 24px; counter-reset: p; }
+.af-progress li { counter-increment: p; font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 12px; border-top: 4px solid var(--line); }
+.af-progress li::before { content: counter(p) ". "; }
+.af-progress li.on { color: var(--green); border-color: #2fa57a; }
+.af-progress li.done { color: var(--green); border-color: var(--green); }
+.af-step { border: 0; padding: 0; margin: 0; display: grid; gap: 16px; }
+.af-step legend { font-weight: 800; font-size: 18px; margin-bottom: 14px; padding: 0; }
+.af-nav { display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px; }
+.af-nav .btn { border: 0; cursor: pointer; padding: 13px 26px; border-radius: 999px; font-weight: 700; }
+.af-next, .af-send { background: var(--green); color: #fff; }
+.af-send:disabled { opacity: .7; }
+.af-error { color: var(--red); background: var(--red-soft); padding: 10px 14px; border-radius: 10px; margin: 0; font-size: 14px; }
+.apply-form label.drop { border: 2px dashed #cfd8d3; border-radius: 14px; padding: 16px; background: #fafcfb; }
+.apply-form label.drop span { font-weight: 400; color: var(--muted); font-size: 13px; }
+.apply-form label.drop.has-file { border-color: #2fa57a; background: var(--green-soft); }
+.apply-form label.drop input { border: 0; padding: 6px 0 0; background: transparent; }
+@media (max-width: 640px) { .apply-form { padding: 20px; } .af-progress li { font-size: 11px; } }
